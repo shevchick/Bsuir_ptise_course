@@ -1,0 +1,20 @@
+* EDU_TRANSFORMER_CT - parameterized center-tapped transformer for LTspice training
+* Pins: P_DOT P_RETURN S1_DOT CT S2_END
+*
+* N  = Nprimary/Neach_half = Vprimary/Veach_half (no-load)
+* Lm = primary magnetizing inductance in henries
+* K  = magnetic coupling coefficient, 0 < K <= 1
+* Rp = primary winding series resistance in ohms
+* Rs = series resistance of each secondary half in ohms
+*
+* Example: primary 500 V peak and N=20 gives 25 V peak on each half.
+*
+.subckt EDU_TRANSFORMER_CT P_DOT P_RETURN S1_DOT CT S2_END params: N=20 Lm=10 K=1 Rp=0.1 Rs=0.02
+Rpser P_DOT P_CORE {Rp}
+Lp P_CORE P_RETURN {Lm}
+Rsa S1_DOT S1_CORE {Rs}
+Ls1 S1_CORE CT {Lm/(N*N)}
+Ls2 CT S2_CORE {Lm/(N*N)}
+Rsb S2_CORE S2_END {Rs}
+Kall Lp Ls1 Ls2 {K}
+.ends EDU_TRANSFORMER_CT

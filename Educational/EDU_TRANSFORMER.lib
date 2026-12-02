@@ -1,0 +1,20 @@
+* EDU_TRANSFORMER - parameterized transformer for LTspice training
+* Pins: P_DOT P_RETURN S_DOT S_RETURN
+*
+* N  = Nprimary/Nsecondary = Vprimary/Vsecondary (no-load)
+* Lm = primary magnetizing inductance in henries
+* K  = magnetic coupling coefficient, 0 < K <= 1
+* Rp = primary winding series resistance in ohms
+* Rs = secondary winding series resistance in ohms
+*
+* Examples:
+*   N=10  : 230 Vrms primary -> approximately 23 Vrms secondary
+*   N=0.5 : 10 V primary -> approximately 20 V secondary
+*
+.subckt EDU_TRANSFORMER P_DOT P_RETURN S_DOT S_RETURN params: N=10 Lm=10 K=1 Rp=0.1 Rs=0.01
+Rpser P_DOT P_CORE {Rp}
+Lp P_CORE P_RETURN {Lm}
+Rsser S_DOT S_CORE {Rs}
+Ls S_CORE S_RETURN {Lm/(N*N)}
+Kps Lp Ls {K}
+.ends EDU_TRANSFORMER
